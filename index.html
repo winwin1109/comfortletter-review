@@ -86,7 +86,7 @@
         .hl-praise { background-color: var(--hl-praise); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #fde047; }
         .hl-detail { background-color: var(--hl-detail); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #5eead4; }
         .hl-ending { background-color: var(--hl-ending); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #f9a8d4; }
-
+        
         /* Inline Highlighting Styles */
         .hl-comfort-inline { background-color: var(--inline-comfort); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); padding: 2px 0; }
         .hl-assist-inline { background-color: var(--inline-assist); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); padding: 2px 0; }
@@ -151,7 +151,7 @@
         .toy-box { background: white; color: #1e3a8a; font-size: 0.95rem; font-weight: bold; padding: 6px; border-radius: 12px; border: 3px solid #6366f1; box-shadow: 0 4px 0 #a5b4fc; width: 100%; text-align: center; z-index: 3;}
         
         .controls { display: flex; justify-content: center; gap: 30px; align-items: center; background: #e0e7ff; padding: 15px; border-radius: 20px; border: 3px solid #c7d2fe;}
-        .c-btn { width: 70px; height: 70px; background: #fff; border: 5px solid #6366f1; border-radius: 50%; font-size: 28px; color: #db2777; font-weight: bold; cursor: pointer; box-shadow: 0 6px 0 #fbcfe8; display: flex; justify-content: center; align-items: center; user-select: none; transition: 0.1s;}
+        .c-btn { width: 70px; height: 70px; background: #fff; border: 5px solid #f472b6; border-radius: 50%; font-size: 28px; color: #db2777; font-weight: bold; cursor: pointer; box-shadow: 0 6px 0 #fbcfe8; display: flex; justify-content: center; align-items: center; user-select: none; transition: 0.1s;}
         .c-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #fbcfe8; }
         .c-btn-grab { width: 100px; height: 100px; background: #4f46e5; border-color: #312e81; color: white; font-size: 24px; box-shadow: 0 8px 0 #3730a3; border-radius: 50%;}
         .c-btn-grab:active { transform: translateY(8px); box-shadow: 0 0 0 #3730a3; }
@@ -371,16 +371,16 @@
             <div class="t-row">
                 <div class="t-header">3. 主體一 (申明公司立場 或 讚揚精神) <button class="self-improve-btn" onclick="openModal('stance')">💡 自我增值</button></div>
                 <div class="t-content">
-                    　　公司一直 <span class="t-blank">重視員工福祉 / 強調的企業價值</span>，知道這次意外後，已即時安排跟進。<br>
+                    　　公司一直 <span class="t-blank">重視員工福祉 / 強調的企業價值</span>，知道這次 <span class="t-blank">意外/事件/患病</span> 後，已即時安排跟進。<br>
                     <span style="color:#b45309; font-size:0.9em;">(或若對方有英勇表現：)</span><br>
-                    　　意外發生時，你表現出 <span class="t-blank">捨己為人 / 盡忠職守</span> 的精神，大大減低了傷亡/損失，實在讓人敬佩。
+                    　　<span class="t-blank">意外/事件</span> 發生時，你表現出 <span class="t-blank">捨己為人 / 盡忠職守</span> 的精神，大大減低了傷亡/損失，實在讓人敬佩。
                 </div>
             </div>
 
             <div class="t-row">
                 <div class="t-header">4. 主體二 (交代細節與提供協助) <button class="self-improve-btn" onclick="openModal('details')">💡 自我增值</button></div>
                 <div class="t-content">
-                    　　我們明白你 <span class="t-blank">家庭或經濟狀況</span>，這次意外必定造成困擾。隨信附上 <span class="t-blank">慰問金金額或物品</span>，聊表寸心，希望能為你解 <span class="t-blank">燃眉之急</span>。至於醫療費用及工作方面，<span class="t-blank">交代工傷賠償與同事代班安排</span>，希望你能安心養傷，無後顧之憂。
+                    　　我們明白你 <span class="t-blank">家庭或經濟狀況</span>，這次 <span class="t-blank">意外/事件/患病</span> 必定造成困擾。隨信附上 <span class="t-blank">慰問金金額或物品</span>，聊表寸心，希望能為你解 <span class="t-blank">燃眉之急</span>。至於醫療費用及工作方面，<span class="t-blank">交代工傷賠償與同事代班安排</span>，希望你能安心養傷，無後顧之憂。
                 </div>
             </div>
 
@@ -609,12 +609,14 @@
         // --- Toggle Vocabulary Red Dots ---
         function toggleVocab(e, element) {
             e.stopPropagation();
+            // Close others first
             document.querySelectorAll('.v-tooltip.show').forEach(t => {
                 if(t !== element.nextElementSibling) t.classList.remove('show');
             });
             element.nextElementSibling.classList.toggle('show');
         }
 
+        // Close tooltips when clicking outside
         document.addEventListener('click', () => {
             document.querySelectorAll('.v-tooltip.show').forEach(t => t.classList.remove('show'));
         });
@@ -726,17 +728,17 @@
                 <div class="improve-item"><div class="improve-phrase">展現企業/機構的關顧立場</div><div class="improve-example">
                     <div class="example-block">
                         <b>📝 情境：強調員工福利</b><br>
-                        本公司一直視員工為最重要的資產，積極推廣關顧員工的企業文化。得知是次意外後，管理層已即時指示相關部門，務求為你提供最適切的支援。
+                        本公司一直視員工為最重要的資產，積極推廣關顧員工的企業文化。得知是次事件後，管理層已即時指示相關部門，務求為你提供最適切的支援。
                     </div>
                     <div class="example-block">
                         <b>📝 情境：強調社會責任</b><br>
-                        公司一直重視社會企業責任，及關心員工福祉。自我們參加了社會關愛企業計劃，一直致力於保障僱員的福利。因此，公司知道這次意外發生後，已盡快為你提供合適的支援。
+                        公司一直重視社會企業責任，及關心員工福祉。自我們參加了社會關愛企業計劃，一直致力於保障僱員的福利。因此，公司知道這次事件發生後，已盡快為你提供合適的支援。
                     </div>
                 </div></div>
                 <div class="improve-item"><div class="improve-phrase">讚揚精神</div><div class="improve-example">
                     <div class="example-block">
                         <b>📝 情境：讚揚英勇表現</b><br>
-                        意外發生時，你表現出捨己為人的精神，大大減低了傷亡，實在讓人敬佩。
+                        事件發生時，你表現出捨己為人的精神，大大減低了傷亡，實在讓人敬佩。
                     </div>
                 </div></div>
             `},
