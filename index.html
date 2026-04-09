@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>實用文寫作特訓：慰問信寫作特訓班 | Winnie老師的職業中文教室</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 調整為較溫暖、沉穩的慰問信色調 */
+            --primary: #4338ca;
+            --secondary: #6366f1;
+            --accent: #d97706;
+            --bg-color: #f8fafc;
+            --text-main: #334155;
+            
+            /* Highlighting Colors (Block level) */
+            --hl-intro: #e0e7ff; 
+            --hl-praise: #fef08a; 
+            --hl-detail: #ccfbf1; 
+            --hl-ending: #fce7f3; 
+            
+            /* Inline Highlighting Colors */
+            --inline-comfort: #e9d5ff; /* 粉紫色：安慰鼓勵 */
+            --inline-assist: #fed7aa;  /* 粉橘色：提供協助 */
+        }
+
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 0; overflow-x: hidden; }
+        
+        /* Navigation */
+        .navbar { background-color: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; overflow-x: auto; white-space: nowrap;}
+        .nav-brand { font-size: 1.2rem; font-weight: 900; margin-right: 20px; color: #facc15; }
+        .nav-links { display: flex; gap: 10px; }
+        .nav-btn { background: rgba(255,255,255,0.1); border: 2px solid transparent; color: white; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.3s; font-family: inherit;}
+        .nav-btn:hover { background: rgba(255,255,255,0.2); }
+        .nav-btn.active { background: var(--secondary); border-color: white; box-shadow: 0 0 10px rgba(99,102,241,0.5); }
+
+        /* Pages */
+        .page { display: none; padding: 30px 20px; max-width: 1200px; margin: 0 auto; animation: fadeIn 0.4s ease-out; position: relative;}
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h2.page-title { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;}
+
+        /* --- Score Board & Stars --- */
+        .score-board { background: #fff; border: 3px solid var(--accent); border-radius: 12px; padding: 10px 20px; font-weight: bold; font-size: 1.1rem; color: #92400e; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; display: inline-block; }
+        .score-val { color: #dc2626; font-size: 1.3rem; }
+        
+        .completion-star { position: absolute; top: 10px; right: 20px; font-size: 4rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; display: none; z-index: 100;}
+        @keyframes popIn { 0% { transform: scale(0) rotate(-45deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+        /* --- Welcome Page Styles --- */
+        .welcome-box { max-width: 500px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 5px solid #a5b4fc; text-align: center; }
+        .welcome-title { color: var(--primary); font-size: 2rem; margin-top: 0; margin-bottom: 15px; }
+        .name-input { width: 80%; padding: 15px; font-size: 1.2rem; border: 3px solid #cbd5e1; border-radius: 12px; margin-bottom: 25px; text-align: center; transition: 0.3s; font-family: inherit;}
+        .name-input:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 10px rgba(99,102,241,0.3); }
+        .start-btn { background: var(--accent); color: white; border: none; padding: 15px 40px; font-size: 1.3rem; font-weight: bold; border-radius: 30px; cursor: pointer; box-shadow: 0 6px 0 #b45309; transition: 0.1s; font-family: inherit;}
+        .start-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #b45309; }
+
+        /* --- Page 1: Structure Matching --- */
+        .p1-container { display: flex; gap: 20px; flex-wrap: wrap; }
+        .p1-pills { flex: 1; min-width: 250px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 2px dashed #cbd5e1; align-self: flex-start;}
+        .p1-structure { flex: 2; min-width: 300px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 15px;}
+        
+        .pill { display: inline-block; background: var(--secondary); color: white; padding: 10px 20px; border-radius: 30px; font-weight: bold; margin: 5px; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .pill:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        .pill.selected { background: var(--accent); transform: scale(1.05); border: 2px solid #b45309; }
+        .pill.used { opacity: 0; pointer-events: none; }
+
+        .slot-row { display: flex; justify-content: flex-start; align-items: center; }
+        .slot-row.right { justify-content: flex-end; }
+        .slot-row.center { justify-content: center; }
+        .slot { background: #f1f5f9; border: 2px dashed #94a3b8; border-radius: 8px; min-width: 200px; height: 50px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #64748b; cursor: pointer; transition: 0.3s; position: relative; }
+        .slot:hover { border-color: var(--secondary); background: #e0f2fe; }
+        .slot.filled { background: #dcfce3; border: 2px solid #16a34a; color: #166534; cursor: default; }
+        .slot.error { animation: shake 0.4s; border-color: #ef4444; background: #fee2e2; }
+
+        /* --- Page 2 & 3: Sample Analysis --- */
+        .legend-box { background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: bold; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .color-box { width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); }
+        
+        .letter-paper { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); font-size: 1.15rem; line-height: 2.2; max-width: 800px; margin: 0 auto; font-family: 'PMingLiU', 'MingLiU', serif; border: 1px solid #e2e8f0; }
+        
+        .hl-intro { background-color: var(--hl-intro); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #a5b4fc; }
+        .hl-praise { background-color: var(--hl-praise); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #fde047; }
+        .hl-detail { background-color: var(--hl-detail); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #5eead4; }
+        .hl-ending { background-color: var(--hl-ending); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #f9a8d4; }
+
+        /* Inline Highlighting Styles */
+        .hl-comfort-inline { background-color: var(--inline-comfort); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); padding: 2px 0; }
+        .hl-assist-inline { background-color: var(--inline-assist); border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); padding: 2px 0; }
+        
+        /* Strategy Analysis (Blue - Hover) */
+        .strategy { position: relative; color: #4338ca; font-weight: bold; cursor: pointer; border-bottom: 3px solid #818cf8; display: inline; transition: 0.2s; z-index: 5;}
+        .strategy:hover { background-color: #e0e7ff; }
+        .strategy .st-tooltip { visibility: hidden; width: 260px; background-color: #3730a3; color: #fff; text-align: left; border-radius: 8px; padding: 12px; position: absolute; z-index: 10; bottom: 125%; left: 50%; transform: translateX(-50%); font-size: 0.95rem; font-weight: normal; font-family: 'Noto Sans TC', sans-serif; opacity: 0; transition: opacity 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3); line-height: 1.6;}
+        .strategy .st-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #3730a3 transparent transparent transparent; }
+        .strategy:hover .st-tooltip { visibility: visible; opacity: 1; }
+
+        /* Interactive Vocabulary (Red - Click) */
+        .vocab { color: #b91c1c; font-weight: bold; position: relative; border-bottom: 2px dotted #b91c1c; }
+        .red-dot { font-size: 0.6rem; cursor: pointer; vertical-align: super; margin-left: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: 0.2s;}
+        .red-dot:hover { transform: scale(1.3); }
+        .v-tooltip { display: none; width: 230px; background-color: #1e293b; color: #fff; text-align: left; border-radius: 8px; padding: 12px; position: absolute; z-index: 1000; bottom: 140%; left: 50%; transform: translateX(-50%); font-size: 0.95rem; font-weight: normal; font-family: 'Noto Sans TC', sans-serif; box-shadow: 0 8px 20px rgba(0,0,0,0.4); line-height: 1.6; border: 2px solid #f87171;}
+        .v-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border-width: 6px; border-style: solid; border-color: #f87171 transparent transparent transparent; }
+        .v-tooltip.show { display: block; animation: fadeIn 0.2s; }
+
+        /* --- Page 4: Memorizable Template --- */
+        .template-grid { display: flex; flex-direction: column; gap: 15px; max-width: 900px; margin: 0 auto; }
+        .t-row { background: white; border: 2px solid #cbd5e1; border-radius: 10px; overflow: hidden; position: relative;}
+        .t-header { background: #f1f5f9; padding: 12px 20px; font-weight: bold; color: var(--primary); display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; border-bottom: 2px solid #e2e8f0; flex-wrap: wrap; gap: 10px;}
+        .t-content { padding: 20px; font-size: 1.1rem; line-height: 1.8; }
+        .t-blank { display: inline-block; border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: bold; padding: 0 10px; min-width: 60px; text-align: center; background: #fffbeb; }
+        
+        .self-improve-btn { background: #f59e0b; color: #fff; border: none; padding: 5px 15px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 5px;}
+        .self-improve-btn:hover { background: #d97706; transform: scale(1.05); }
+
+        /* Modal Styles */
+        #improve-modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.85); z-index: 2000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .modal-box { background: #fff; width: 90%; max-width: 800px; max-height: 85vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 15px 50px rgba(0,0,0,0.3); border: 3px solid #f59e0b; }
+        .modal-header { background: #fdf8f5; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; flex-shrink: 0; }
+        .modal-title { color: #b45309; font-size: 1.3rem; font-weight: 900; margin: 0; }
+        .modal-close { background: #ef4444; color: #fff; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+        .modal-content { padding: 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
+        .improve-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+        .improve-item:hover { border-color: #6366f1; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .improve-phrase { padding: 15px; font-weight: bold; color: #1e3a8a; display: flex; justify-content: space-between; align-items: center; line-height: 1.5; }
+        .improve-phrase::after { content: '▼'; font-size: 0.8em; color: #94a3b8; margin-left: 10px; }
+        .improve-example { padding: 0 15px 15px 15px; color: #065f46; display: none; font-size: 1rem; border-top: 1px dashed #e2e8f0; margin-top: 5px; padding-top: 10px; line-height: 1.6;}
+        .improve-item.open .improve-example { display: block; animation: fadeIn 0.3s; }
+        .improve-item.open .improve-phrase::after { content: '▲'; }
+
+        /* --- Page 5: Japanese Style Claw Machine (UFO Catcher) --- */
+        .arcade-cabinet { max-width: 900px; margin: 0 auto; background: #eef2ff; border-radius: 30px 30px 15px 15px; padding: 20px; border: 8px solid #818cf8; box-shadow: 0 15px 35px rgba(99, 102, 241, 0.3); color: #333; text-align: center; position: relative;}
+        .arcade-header { font-family: 'Press Start 2P', cursive, sans-serif; color: #4338ca; font-size: 2rem; font-weight: 900; text-shadow: 2px 2px 0 #c7d2fe, 4px 4px 0 #fff; margin-bottom: 15px; letter-spacing: 2px;}
+        
+        .target-screen { background: #fff; border: 4px solid #6366f1; border-radius: 15px; padding: 20px; margin-bottom: 20px; font-size: 1.15rem; font-weight: bold; min-height: 80px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 15px rgba(99,102,241,0.2); color: #312e81;}
+        
+        .machine-window { background: linear-gradient(to bottom, #f0fdfa, #e0e7ff); height: 320px; border-radius: 15px; border: 6px solid #c7d2fe; position: relative; overflow: hidden; margin-bottom: 20px; box-shadow: inset 0 10px 20px rgba(0,0,0,0.05);}
+        .gantry { position: absolute; top: 0; left: 12.5%; width: 50px; height: 100%; transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 10; transform: translateX(-50%);}
+        .claw-string { position: absolute; top: 0; left: 23px; width: 4px; height: 30px; background: #64748b; transition: height 0.6s ease-in-out; }
+        .claw-head { position: absolute; top: 30px; left: 0; width: 50px; height: 40px; border: 5px solid #94a3b8; border-top: none; border-radius: 0 0 20px 20px; transition: top 0.6s ease-in-out; background: rgba(255,255,255,0.5);}
+        .claw-head::before, .claw-head::after { content: ''; position: absolute; top: 0; width: 15px; height: 30px; border: 5px solid #94a3b8; border-radius: 0 0 10px 10px; }
+        .claw-head::before { left: -10px; border-right: none; transform: rotate(20deg); }
+        .claw-head::after { right: -10px; border-left: none; transform: rotate(-20deg); }
+        
+        .conveyor-belt { position: absolute; bottom: 0; left: 0; right: 0; height: 75px; background: #e2e8f0; border-top: 5px solid #cbd5e1; display: flex; align-items: flex-end; padding-bottom: 5px; }
+        .toy { position: absolute; bottom: 5px; width: 110px; text-align: center; transition: transform 0.2s; display: flex; flex-direction: column; align-items: center; transform: translateX(-50%);}
+        .toy-emoji { font-size: 45px; margin-bottom: -8px; z-index: 2; text-shadow: 0 5px 10px rgba(0,0,0,0.1);}
+        .toy-box { background: white; color: #1e3a8a; font-size: 0.95rem; font-weight: bold; padding: 6px; border-radius: 12px; border: 3px solid #6366f1; box-shadow: 0 4px 0 #a5b4fc; width: 100%; text-align: center; z-index: 3;}
+        
+        .controls { display: flex; justify-content: center; gap: 30px; align-items: center; background: #e0e7ff; padding: 15px; border-radius: 20px; border: 3px solid #c7d2fe;}
+        .c-btn { width: 70px; height: 70px; background: #fff; border: 5px solid #6366f1; border-radius: 50%; font-size: 28px; color: #db2777; font-weight: bold; cursor: pointer; box-shadow: 0 6px 0 #fbcfe8; display: flex; justify-content: center; align-items: center; user-select: none; transition: 0.1s;}
+        .c-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #fbcfe8; }
+        .c-btn-grab { width: 100px; height: 100px; background: #4f46e5; border-color: #312e81; color: white; font-size: 24px; box-shadow: 0 8px 0 #3730a3; border-radius: 50%;}
+        .c-btn-grab:active { transform: translateY(8px); box-shadow: 0 0 0 #3730a3; }
+
+        .game-hud { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: bold; color: #4338ca; font-size: 1.3rem; background: #fff; padding: 10px 20px; border-radius: 15px; border: 2px solid #c7d2fe;}
+        
+        #gameFeedback { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5rem; font-weight: bold; z-index: 20; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); display: none; background: rgba(0,0,0,0.85); padding: 15px 30px; border-radius: 15px; border: 4px solid; color: white; text-align: center; line-height: 1.4;}
+
+        /* Collection Box */
+        .collection-area { margin-top: 20px; background: #fff; padding: 15px 20px; border-radius: 20px; border: 4px dashed #a5b4fc; box-shadow: inset 0 0 10px rgba(99,102,241,0.1);}
+        .collection-box { display: flex; flex-wrap: wrap; gap: 10px; min-height: 60px; align-items: center; justify-content: flex-start; font-size: 2.5rem;}
+        .collected-toy { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2)); }
+
+        /* Result Modal */
+        #result-modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.85); z-index: 3000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .result-box { background: #fff; width: 90%; max-width: 500px; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.5); border: 5px solid #6366f1; animation: popIn 0.5s;}
+        .r-btn { margin: 10px; padding: 12px 20px; font-size: 1.1rem; font-weight: bold; border-radius: 30px; border: none; cursor: pointer; color: white; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.2);}
+        .r-btn:hover { transform: translateY(-2px); }
+        .btn-copy { background: #10b981; }
+        .btn-restart { background: #3b82f6; }
+        .btn-keep { background: #8b5cf6; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
+        
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .p1-container { flex-direction: column; }
+            .slot { min-width: 150px; font-size: 0.9rem;}
+            .letter-paper { padding: 20px; font-size: 1rem; }
+            .nav-btn { padding: 6px 10px; font-size: 0.9rem;}
+            .toy { width: 80px; }
+            .toy-emoji { font-size: 35px; }
+            .toy-box { font-size: 0.75rem; padding: 4px; }
+            .c-btn { width: 50px; height: 50px; font-size: 20px; }
+            .c-btn-grab { width: 80px; height: 80px; font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar" id="main-nav" style="display: none;">
+        <div class="nav-brand">📝 慰問信寫作特訓班</div>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="switchPage(1)">1. 格式重組</button>
+            <button class="nav-btn" onclick="switchPage(2)">2. 範文一(火災)</button>
+            <button class="nav-btn" onclick="switchPage(3)">3. 範文二(車禍)</button>
+            <button class="nav-btn" onclick="switchPage(4)">4. 萬用背誦架構</button>
+            <button class="nav-btn" onclick="switchPage(5)">5. 夾娃娃測驗</button>
+        </div>
+    </div>
+
+    <div id="page0" class="page active" style="padding-top: 10vh;">
+        <div class="welcome-box">
+            <h1 class="welcome-title">📝 慰問信寫作特訓班</h1>
+            <p style="color: #64748b; margin-bottom: 30px; font-size: 1.1rem; line-height: 1.6;">歡迎來到禮儀文書寫作特訓班！<br>準備好迎接挑戰了嗎？</p>
+            <input type="text" id="studentName" class="name-input" placeholder="請輸入你的姓名..." autocomplete="off">
+            <br>
+            <button onclick="startGame()" class="start-btn">開始特訓 🚀</button>
+        </div>
+    </div>
+
+    <div id="page1" class="page">
+        <div id="p1-star" class="completion-star">🌟</div>
+        <h2 class="page-title">🧩 第一關：慰問信格式重組</h2>
+        
+        <div class="score-board">
+            👨‍🎓 學生：<span class="playerNameDisplay">同學</span> | 🏆 滿分：46分 | 🎯 合格：36分 | ⭐️ 目前總分：<span id="globalScore" class="score-val">0</span> 分
+        </div>
+
+        <p>點擊左側的「結構標籤」，然後點擊右側信件對應的虛線框填入。<br><b>玩法：答對 +2分，答錯 -1分！(注意：對內慰問信通常沒有標題)</b></p>
+        
+        <div class="p1-container">
+            <div class="p1-pills" id="p1-source">
+                </div>
+            
+            <div class="p1-structure" id="p1-target">
+                <div class="slot-row"><div class="slot" data-target="salutation">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 60px;" data-target="intro">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 80px;" data-target="praise">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 80px;" data-target="detail">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 60px;" data-target="ending">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" data-target="closing" style="width: 150px;">等待填入...</div></div>
+                <div class="slot-row right" style="margin-top: 20px;"><div class="slot" data-target="signoff">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" data-target="date">等待填入...</div></div>
+            </div>
+        </div>
+        <div id="p1-success" style="display:none; margin-top:20px; background:#dcfce3; color:#166534; padding:15px; border-radius:10px; font-weight:bold; text-align:center; border: 2px solid #16a34a;">
+            🎉 太棒了！慰問信的結構你已經完全掌握，請前往下一頁閱讀範文！
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <h2 class="page-title">📖 第二關：範文分析一（火災受傷）</h2>
+        
+        <div class="legend-box">
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-intro)"></div> 引言 (交代慰問背景與表示關心)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-praise)"></div> 主體一 (讚揚精神與貢獻)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-detail)"></div> 主體二 (交代協助細節與安排)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-ending)"></div> 結語 (表達鼓勵、祝願與希望)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--inline-comfort); border: 1px solid rgba(0,0,0,0.1);"></div> 安慰與鼓勵的話</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--inline-assist); border: 1px solid rgba(0,0,0,0.1);"></div> 提供協助的內容</div>
+            <div style="width:100%; font-weight:normal; color:#dc2626; font-size:0.95rem; margin-top: 5px;">
+                🔴 提示一：點擊字旁的 <span style="font-weight:bold;">紅點 🔴</span>，可查看<b>白話文解釋</b>。<br>
+                🔵 提示二：將滑鼠移至 <span style="border-bottom: 3px solid #818cf8; font-weight:bold; color: #4338ca;">藍色底線</span> 上，可查看背後的<b>寫作策略</b>。
+            </div>
+        </div>
+
+        <div class="letter-paper">
+            <div>達明：</div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-intro">
+                <span class="strategy">　　昨天晚上，公司位於荔枝角的迷你倉發生三級火災，<span class="vocab">得悉<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">剛剛得知消息。</span></span>你一度被困火場，幸好消防煙帽隊把你救出送院。<span class="st-tooltip">【慰問背景】清楚交代對方遭遇的意外時間、地點與事件。</span></span><span class="strategy">後來，從你家人口中得知你背部和雙手燒傷，又因吸入大量濃煙，需留院觀察。在此，我謹代表公司同事向你表示親切的/真摯的慰問。<span class="st-tooltip">【表達關心】針對對方的具體傷勢，明確表達公司的關心與同情。</span></span>
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-praise">
+                <span class="strategy">　　火災發生之時，你正在迷你倉執勤。面對危險，你並沒有退縮，反而主動協助迷理倉內的客人和同事逃生，自己則最後撤離，大大減低了是次意外的傷亡，你表現出捨己為人的精神，實在讓人敬佩。<span class="st-tooltip">【讚揚精神】高度肯定對方在危難中展現的勇敢與盡責，讓慰問信更具肯定價值。</span></span><span class="strategy"><span class="hl-comfort-inline"><span class="vocab">所謂吉人自有天相<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">好人自然會有上天的保護。</span></span>，相信經過醫護人員的悉心照料，你定能早日出院。</span><span class="st-tooltip">【慰問】表達安慰和鼓勵</span></span>
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-detail">
+                <span class="strategy">　　我知道你是兩個孩子的父親，又是家庭的經濟支柱，這次意外必定對你和家人造成困擾。<span class="st-tooltip">【同理心】點出對方的家庭負擔，展現公司對員工處境的深刻理解。</span></span><span class="strategy"><span class="hl-assist-inline">隨信夾附八千元的支票，聊表公司對你的關心，同時亦希望可以緩解你在經濟上的<span class="vocab">燃眉之急<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">形容情況非常危急，像火燒眉毛一樣。</span></span>。</span><span class="st-tooltip">【實質協助】提供具體的金錢支援，解決員工最急迫的困難。</span></span><span class="strategy"><span class="hl-assist-inline">人事部的同事正積極處理有關工傷賠償和醫療保險的事宜，相信很快就會有結果。至於工作方面，公司會安排其他同事暫代你的工作，希望你能安心養傷。</span><span class="st-tooltip">【交代細節】清楚說明醫療與工作的後續安排，讓員工無後顧之憂。</span></span><span class="strategy"><span class="hl-comfort-inline">常言道：休息是為了走更遠的路，千萬不要<span class="vocab">操之過急<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">處理事情過於急躁。</span></span>。只要堅強面對，積極配合治療，相信你很快就能恢復如初。</span><span class="st-tooltip">【鼓勵】表達鼓勵和祝願</span></span>
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-ending">
+                <span class="strategy">　　公司現正積極與消防處和警方了解起火原因，並即時加強消防措施，為員工和顧客提供更佳的保障。<span class="st-tooltip">【公司後續】交代公司防範未來的措施，安定人心。</span></span><span class="strategy">同事們都很關心你，都希望到醫院探望你，但怕打擾你休息，只好派思思一人到來表達心意。<span class="st-tooltip">【解釋安排】溫婉地解釋為何沒有全員探病，避免產生誤會。</span></span><span class="strategy"><span class="hl-assist-inline">如有其他需要幫忙，請隨時告知，同事們都樂意<span class="vocab">效勞<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">出力服務或幫忙。</span></span>。</span><span class="st-tooltip">【傳達希望】表示團隊隨時準備提供協助，給予強大後盾。</span></span>
+            </div>
+
+            <div style="margin-top: 20px;">
+                　　祝<br>
+                早日康復
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px;">
+                <div>
+                    二零二五年七月十七日
+                </div>
+                <div style="text-align: right;">
+                    經理<br>
+                    Tin Cheung<br>
+                    張天日啟
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <h2 class="page-title">📖 第三關：範文分析二（交通意外）</h2>
+        
+        <div class="legend-box">
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-intro)"></div> 引言 (交代慰問背景與表示關心)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-praise)"></div> 主體一 (申述公司關顧立場)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-detail)"></div> 主體二 (交代協助細節與安排)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-ending)"></div> 結語 (表達鼓勵、祝願與希望)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--inline-comfort); border: 1px solid rgba(0,0,0,0.1);"></div> 安慰與鼓勵的話</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--inline-assist); border: 1px solid rgba(0,0,0,0.1);"></div> 提供協助的內容</div>
+        </div>
+
+        <div class="letter-paper">
+            <div>世榮：</div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-intro">
+                <span class="strategy">　　我們知道你前天外出工作時，不幸在荃灣遇上交通意外，大家都非常擔心你的情況。<span class="st-tooltip">【慰問背景】點出意外發生的時間與地點，表達團隊的擔憂。</span></span>後來，從你家人口中得知你只傷及背部，幸好傷勢不算嚴重，<span class="strategy"><span class="hl-comfort-inline">相信經過醫護人員的悉心照料，你定能早日康復。</span><span class="st-tooltip">【慰問】表達安慰和鼓勵</span></span>
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-praise">
+                <span class="strategy">　　公司一直重視社會企業責任，及關心員工福祉。去年起，我們參加了社會關愛企業計劃，致力於保障僱員的福利及協助公益推廣。<span class="st-tooltip">【申明立場】提出公司的核心價值，作為後續提供支援的合理依據。</span></span>所以，公司知道這次意外發生後，已即時要求相關部門跟進，並盡快為你提供合適的支援。
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-detail">
+                <span class="strategy">　　我們都知道你是一個盡責的好父親，又是家庭經濟支柱，相信這次意外一定對你和家人造成困擾。<span class="st-tooltip">【同理心】點出對方的家庭負擔，展現公司對員工處境的深刻理解。</span></span><span class="hl-assist-inline">意外之時，你正在執行公務，公司會安排工傷賠償，所以你毋需擔心醫療費用。</span><span class="strategy">由於明天我會離港公幹，現正準備大量的會議文件，無法抽身前往醫院看你。另外，同事們都很希望到醫院探望你，但又擔心影響你休息。<span class="st-tooltip">【解釋安排】向員工清楚交代主管與同事未能親身探望的具體原因。</span></span><span class="strategy"><span class="hl-assist-inline">因此，我們派了嘉文代表大家前來探望，並送上五千元支票，聊表公司同仁對你的關心之餘，還希望能緩解你在經濟上的<span class="vocab">燃眉之急<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">形容情況非常危急。</span></span>。</span><span class="st-tooltip">【實質協助】提供具體的金錢支援，及派同事親身慰問</span></span><span class="strategy"><span class="hl-assist-inline">工作方面，公司已經安排其他同事暫代你的工作，希望你能專心養傷，盡快痊癒歸隊。</span><span class="st-tooltip">【工作安排】交代工作安排細節，讓員工無後顧之憂</span></span>
+            </div>
+
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-ending">
+                <span class="strategy">　　<span class="hl-comfort-inline">人生不如意事<span class="vocab">十常八九<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">指人生中不順心的事情很多。</span></span>，只要堅強面對，困境總會過去的。</span><span class="st-tooltip">【表達鼓勵】以格言鼓勵對方積極面對逆境。</span></span><span class="hl-comfort-inline">我們是同事，理應<span class="vocab">同舟共濟<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">在困難中團結互助。</span></span>。</span><span class="hl-assist-inline">如有其他需要幫忙，請隨時告知，我們樂意效勞。</span>最後，我們期待你重投公司這個大家庭，跟我們一起並肩工作！
+            </div>
+
+            <div style="margin-top: 20px;">
+                　　祝<br>
+                早日康復
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px;">
+                <div>
+                    二零二五年六月四日
+                </div>
+                <div style="text-align: right;">
+                    經理<br>
+                    李明哲<br>
+                    李明哲啟
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <h2 class="page-title">📝 第四關：萬用背誦架構與自我增值</h2>
+        <p>這是一個標準的慰問信模版。請背熟固定的句式，然後根據考試題目替換<span style="color:var(--accent); font-weight:bold;">黃色底線</span>的內容！點擊「💡 自我增值」探索更多高級詞彙與例句！</p>
+        
+        <div class="template-grid">
+            <div class="t-row">
+                <div class="t-header">
+                    1. 上款 (稱呼)
+                    <button class="self-improve-btn" onclick="openModal('salutation')">💡 自我增值 (上款)</button>
+                </div>
+                <div class="t-content">
+                    <div><span class="t-blank">職銜 (如適用)</span> <span class="t-blank">姓名</span> <span class="t-blank">先生/女士/同事稱呼</span> 台鑒/：</div>
+                    <div style="color:#64748b; font-size:0.9em; font-style:italic; margin-top:5px;">(註：對內慰問信通常不需要寫標題)</div>
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">2. 引言 (交代背景與表示慰問) <button class="self-improve-btn" onclick="openModal('intro')">💡 自我增值</button></div>
+                <div class="t-content">
+                    　　<span class="t-blank">驚悉/得悉</span> 你/閣下於 <span class="t-blank">意外時間/地點</span> 不幸遭遇 <span class="t-blank">意外或傷病具體情況</span>，大家都非常擔心。在此，我謹代表公司/部門同事向你表示最 <span class="t-blank">親切的/誠摯的</span> 慰問。
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">3. 主體一 (申明公司立場 或 讚揚精神) <button class="self-improve-btn" onclick="openModal('stance')">💡 自我增值</button></div>
+                <div class="t-content">
+                    　　公司一直 <span class="t-blank">重視員工福祉 / 強調的企業價值</span>，知道這次意外後，已即時安排跟進。<br>
+                    <span style="color:#b45309; font-size:0.9em;">(或若對方有英勇表現：)</span><br>
+                    　　意外發生時，你表現出 <span class="t-blank">捨己為人 / 盡忠職守</span> 的精神，大大減低了傷亡/損失，實在讓人敬佩。
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">4. 主體二 (交代細節與提供協助) <button class="self-improve-btn" onclick="openModal('details')">💡 自我增值</button></div>
+                <div class="t-content">
+                    　　我們明白你 <span class="t-blank">家庭或經濟狀況</span>，這次意外必定造成困擾。隨信附上 <span class="t-blank">慰問金金額或物品</span>，聊表寸心，希望能為你解 <span class="t-blank">燃眉之急</span>。至於醫療費用及工作方面，<span class="t-blank">交代工傷賠償與同事代班安排</span>，希望你能安心養傷，無後顧之憂。
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">5. 結語 (表達鼓勵、祝願與希望) <button class="self-improve-btn" onclick="openModal('encouragement')">💡 自我增值</button></div>
+                <div class="t-content">
+                    　　人生不如意事十常八九，我們是同事，理應 <span class="t-blank">同舟共濟</span>。如有需要幫忙請隨時告知，我們樂意效勞。只要積極配合治療，<span class="t-blank">吉人自有天相</span>，相信你很快就能恢復如初！期待你早日歸隊！
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">6. 祝頌語及下款 
+                    <div style="display:flex; gap: 10px;">
+                        <button class="self-improve-btn" onclick="openModal('closing')">💡 自我增值 (祝頌語)</button>
+                        <button class="self-improve-btn" onclick="openModal('signoff')">💡 自我增值 (下款與日期)</button>
+                    </div>
+                </div>
+                <div class="t-content">
+                    &emsp;&emsp;祝<br>
+                    <span class="t-blank">早日康復 / 一切平安</span><br><br>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+                        <div>
+                            <span class="t-blank">發信日期</span>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="t-blank">職銜</span><br>
+                            <i>(簽署)</i><br>
+                            <span class="t-blank">發信人署名</span> 啟告語
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="improve-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title" id="im-title">自我增值：專業詞彙與句型參考</h3>
+                <button class="modal-close" onclick="closeModalWindow()">X</button>
+            </div>
+            <div class="modal-content" id="im-content">
+                </div>
+        </div>
+    </div>
+
+    <div id="page5" class="page">
+        <div id="p5-star" class="completion-star">🌟</div>
+        <h2 class="page-title">🕹️ 終極考驗：UFO CATCHER 測驗</h2>
+        <p>控制搖桿對準正確的答案娃娃，按下「抓取」！(共 15 題)<br><b>玩法：答對 +2分，答錯 -1分！</b></p>
+        
+        <div class="game-hud">
+            <div>題目：<span id="qCount">1</span>/15</div>
+            <div>⭐️ 分數：<span id="ticketCount">0</span></div>
+        </div>
+
+        <div class="arcade-cabinet">
+            <div class="arcade-header">✨ UFO CATCHER ✨</div>
+            <div class="target-screen" id="questionDisplay">載入題目中...</div>
+            
+            <div class="machine-window">
+                <div class="gantry" id="clawGantry">
+                    <div class="claw-string" id="clawString"></div>
+                    <div class="claw-head" id="clawHead"></div>
+                </div>
+                <div class="conveyor-belt" id="belt">
+                    </div>
+                <div id="gameFeedback"></div>
+            </div>
+
+            <div class="controls">
+                <div class="c-btn" onclick="moveArcadeClaw('left')">◀</div>
+                <div class="c-btn c-btn-grab" onclick="grabArcadeToy()">CATCH</div>
+                <div class="c-btn" onclick="moveArcadeClaw('right')">▶</div>
+            </div>
+        </div>
+
+        <div class="collection-area">
+            <h3 style="color: #db2777; margin-top: 0; margin-bottom: 10px;">🎁 戰利品收集箱</h3>
+            <div id="collectionBox" class="collection-box"></div>
+        </div>
+    </div>
+
+    <div id="result-modal">
+        <div class="result-box">
+            <h2 style="color: #db2777; font-size: 2rem; margin-top: 0;">🎉 測驗完成！</h2>
+            <p style="font-size: 1.2rem;">你的最終得分是：</p>
+            <div style="font-size: 3rem; font-weight: 900; color: #f59e0b; margin: 10px 0;"><span id="finalScoreText"></span> / 46</div>
+            <p id="passStatus" style="font-weight: bold; font-size: 1.2rem;"></p>
+            
+            <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px;">
+                <button class="r-btn btn-copy" onclick="copyScore()">📋 一鍵複製成績</button>
+                <button class="r-btn btn-restart" onclick="location.reload()">🔄 重新開始</button>
+                <button class="r-btn btn-keep" onclick="closeResultModal()">👀 保留答案 (稍後溫習)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Confetti Animation ---
+        function fireConfetti() {
+            const colors = ['#fce18a', '#ff726f', '#8be9fd', '#60a5fa', '#a78bfa', '#f472b6', '#4ade80'];
+            for(let i=0; i<150; i++) {
+                let confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 20 + 10) + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = '-20px';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.opacity = Math.random() + 0.5;
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.borderRadius = (Math.random() > 0.5 ? '50%' : '0'); 
+                document.body.appendChild(confetti);
+
+                let fallDuration = Math.random() * 3 + 2;
+                let endTranslateY = window.innerHeight + 50;
+                let rotation = Math.random() * 720 - 360;
+                let sway = Math.random() * 200 - 100;
+
+                let fallAnimation = confetti.animate([
+                    { transform: `translate3d(0, 0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate3d(${sway}px, ${endTranslateY}px, 0) rotate(${rotation}deg)`, opacity: 0 }
+                ], {
+                    duration: fallDuration * 1000,
+                    easing: 'cubic-bezier(.37,0,.63,1)'
+                });
+
+                fallAnimation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // --- Name Registration & Start ---
+        let studentName = "同學";
+        
+        function startGame() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            if(nameInput) {
+                studentName = nameInput;
+            }
+            
+            // Update display names
+            document.querySelectorAll('.playerNameDisplay').forEach(el => el.innerText = studentName);
+            
+            // Hide Page 0, Show Navbar, Show Page 1
+            document.getElementById('page0').classList.remove('active');
+            document.getElementById('main-nav').style.display = 'flex';
+            switchPage(1);
+            
+            // Initialize Audio Context on user interaction
+            initAudio();
+        }
+
+        // --- Web Audio API Sound Effects ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, vol = 0.1) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playClickSound() { playTone(600, 'sine', 0.1, 0.05); }
+        function playGrabSound() { 
+            playTone(150, 'sawtooth', 0.3, 0.1); 
+            setTimeout(() => playTone(200, 'square', 0.2, 0.05), 300); 
+        }
+        function playCorrectSound() { 
+            playTone(523.25, 'sine', 0.15, 0.1); // C5
+            setTimeout(() => playTone(659.25, 'sine', 0.15, 0.1), 100); // E5
+            setTimeout(() => playTone(783.99, 'sine', 0.3, 0.1), 200); // G5
+        }
+        function playWrongSound() {
+            playTone(300, 'sawtooth', 0.3, 0.1);
+            setTimeout(() => playTone(250, 'sawtooth', 0.4, 0.1), 200);
+        }
+
+        // Global Click Listener for Sounds
+        document.addEventListener('click', (e) => {
+            if(audioCtx) { initAudio(); }
+            const target = e.target;
+            if(target.closest('button') || target.closest('.nav-btn') || target.closest('.pill') || target.closest('.slot') || target.closest('.c-btn') || target.closest('.improve-item') || target.closest('.red-dot')) {
+                if(!target.closest('.c-btn-grab')) {
+                    playClickSound();
+                }
+            }
+        });
+
+        // --- Global Score Logic ---
+        let globalScore = 0;
+        
+        function addScore(points) {
+            globalScore += points;
+            document.getElementById('globalScore').innerText = globalScore;
+            document.getElementById('ticketCount').innerText = globalScore;
+        }
+
+        // --- Navigation ---
+        function switchPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+            document.querySelectorAll('.nav-btn')[pageNum-1].classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // --- Toggle Vocabulary Red Dots ---
+        function toggleVocab(e, element) {
+            e.stopPropagation();
+            document.querySelectorAll('.v-tooltip.show').forEach(t => {
+                if(t !== element.nextElementSibling) t.classList.remove('show');
+            });
+            element.nextElementSibling.classList.toggle('show');
+        }
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.v-tooltip.show').forEach(t => t.classList.remove('show'));
+        });
+
+        // --- Page 1: Structure Matching Logic ---
+        const p1Data = [
+            { id: "salutation", text: "上款 (姓名/稱謂)" }, 
+            { id: "intro", text: "1. 引言 (交代慰問背景與表示關心)" }, 
+            { id: "praise", text: "2. 主體一 (讚揚精神 或 申述公司立場)" },
+            { id: "detail", text: "3. 主體二 (交代協助細節與安排)" }, 
+            { id: "ending", text: "4. 結語 (表達鼓勵、祝願與希望)" },
+            { id: "closing", text: "祝頌語" }, 
+            { id: "signoff", text: "下款 (職銜/簽署/署名/啟告語)" },
+            { id: "date", text: "發信日期" }
+        ];
+        
+        let p1ActivePill = null;
+        let p1CorrectCount = 0;
+
+        function initPage1() {
+            const source = document.getElementById('p1-source');
+            const shuffled = [...p1Data].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach(item => {
+                let pill = document.createElement('div');
+                pill.className = 'pill';
+                pill.innerText = item.text;
+                pill.dataset.target = item.id;
+                
+                pill.onclick = function() {
+                    document.querySelectorAll('.p1-pills .pill').forEach(p => p.classList.remove('selected'));
+                    this.classList.add('selected');
+                    p1ActivePill = this;
+                };
+                source.appendChild(pill);
+            });
+
+            document.querySelectorAll('.slot').forEach(slot => {
+                slot.onclick = function() {
+                    if(this.classList.contains('filled')) return;
+                    if(!p1ActivePill) { alert('請先點擊左側的結構標籤！'); return; }
+                    
+                    if(this.dataset.target === p1ActivePill.dataset.target) {
+                        this.innerText = p1ActivePill.innerText;
+                        this.classList.add('filled');
+                        p1ActivePill.classList.add('used');
+                        p1ActivePill = null;
+                        p1CorrectCount++;
+                        addScore(2);
+                        playCorrectSound();
+                        
+                        if(p1CorrectCount === p1Data.length) {
+                            document.getElementById('p1-success').style.display = 'block';
+                            document.getElementById('p1-star').style.display = 'block';
+                            fireConfetti();
+                        }
+                    } else {
+                        this.classList.add('error');
+                        addScore(-1); 
+                        playWrongSound();
+                        setTimeout(() => this.classList.remove('error'), 400);
+                    }
+                };
+            });
+        }
+        initPage1();
+
+        // --- Page 4: Self-Improvement Modal Data (From index101.html) ---
+        const improveData = {
+            salutation: { title: "上款", html: `
+                <div class="improve-item"><div class="improve-phrase">📌 稱呼寫法</div><div class="improve-example"><b>📝 應用例句：</b><br>對內信件通常直呼其名，如「達明：」或「世榮：」。<br>較正式可寫「陳大文先生台鑒：」。</div></div>` 
+            },
+            intro: { title: "引言 (交代背景與表示慰問)", html: `
+                <div class="improve-item"><div class="improve-phrase">一、交代背景 (說明寫信原因)</div><div class="improve-example">
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><b>驚悉 / 獲悉</b><br>
+                            <i>📖 白話解釋：驚訝地聽到 / 剛剛得知消息。</i><br>
+                            <i>📝 例句：驚悉 閣下前天外出執行職務時不幸遭遇車禍。</i></li>
+                        <li style="margin-top: 15px;"><b>玉體違和 / 抱恙</b><br>
+                            <i>📖 白話解釋：身體不舒服、生病了。</i><br>
+                            <i>📝 例句：忽聞 閣下玉體違和，需入院接受手術。</i></li>
+                        <li style="margin-top: 15px;"><b>遭遇無妄之災</b><br>
+                            <i>📖 白話解釋：平白無故遭遇到災禍。</i><br>
+                            <i>📝 例句：得知府上昨夜遭遇火災，蒙受無妄之災。</i></li>
+                        <li style="margin-top: 15px;"><b>仙逝 / 辭世</b><br>
+                            <i>📖 白話解釋：委婉表達過世。</i><br>
+                            <i>📝 例句：驚悉 尊翁 (父親) 日前仙逝。</i></li>
+                    </ul>
+                </div></div>
+                
+                <div class="improve-item"><div class="improve-phrase">二、表示慰問 (表達關心與同情)</div><div class="improve-example">
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><b>深表同情 / 誠摯慰問 (正式)</b><br>
+                            <i>📝 例句：我們對你的遭遇深表同情，特致函表達誠摯的慰問。</i></li>
+                        <li style="margin-top: 15px;"><b>深表哀悼 / 深感惋惜 (正式)</b><br>
+                            <i>📝 例句：我們謹代表公司致以最深切的哀悼；或對失去工作深感惋惜。</i></li>
+                        <li style="margin-top: 20px; border-top: 1px dashed #ccc; padding-top: 15px;"><b>💬 書面白話短句補充 (拉近距離、更顯真誠)：</b><br><br>
+                            • 得知你的情況，大家都非常擔心。<br>
+                            • 聽到這個消息，部門的同事都感到很難過。<br>
+                            • 希望這封信與一點心意，能為你帶來一點安慰。<br>
+                            • 我們與你同在，請不要獨自承受。<br>
+                            • 真心希望能為你分擔一些壓力。<br>
+                            • 這段時間你一定很辛苦，我們都很心疼。
+                        </li>
+                    </ul>
+                </div></div>
+            `},
+            stance: { title: "主體一 (申明公司立場 / 讚揚精神)", html: `
+                <div class="improve-item"><div class="improve-phrase">展現企業/機構的關顧立場</div><div class="improve-example">
+                    <div class="example-block">
+                        <b>📝 情境：強調員工福利</b><br>
+                        本公司一直視員工為最重要的資產，積極推廣關顧員工的企業文化。得知是次意外後，管理層已即時指示相關部門，務求為你提供最適切的支援。
+                    </div>
+                    <div class="example-block">
+                        <b>📝 情境：強調社會責任</b><br>
+                        公司一直重視社會企業責任，及關心員工福祉。自我們參加了社會關愛企業計劃，一直致力於保障僱員的福利。因此，公司知道這次意外發生後，已盡快為你提供合適的支援。
+                    </div>
+                </div></div>
+                <div class="improve-item"><div class="improve-phrase">讚揚精神</div><div class="improve-example">
+                    <div class="example-block">
+                        <b>📝 情境：讚揚英勇表現</b><br>
+                        意外發生時，你表現出捨己為人的精神，大大減低了傷亡，實在讓人敬佩。
+                    </div>
+                </div></div>
+            `},
+            details: { title: "主體二 (交代細節與提供協助)", html: `
+                <div class="improve-item"><div class="improve-phrase">高階表達法：提供協助與安排</div><div class="improve-example">
+                    <ul style="padding-left: 20px; margin: 0;">
+                        <li><b>解燃眉之急</b><br>
+                            <i>📖 白話解釋：幫忙解決像火燒眉毛一樣、眼前最急迫的困難。</i><br>
+                            <i>📝 正式例句：隨信附上五千元支票，聊表公司同仁的心意，希望能緩解你在經濟上的燃眉之急。</i><br>
+                            <i>💬 白話替代：這是一點點心意，希望能幫你稍微減輕眼前的經濟壓力。</i></li>
+                        <li style="margin-top: 15px;"><b>義不容辭</b><br>
+                            <i>📖 白話解釋：在道義上絕對不能推辭，一定會幫忙到底。</i><br>
+                            <i>📝 正式例句：倘若你在辦理保險理賠上需要任何協助，人事部定當義不容辭。</i><br>
+                            <i>💬 白話替代：保險理賠方面如果有需要幫忙的地方，這是我們應該做的，請隨時找我們。</i></li>
+                        <li style="margin-top: 15px;"><b>聊表寸心</b><br>
+                            <i>📖 白話解釋：稍微表達一下自己微薄的心意（謙虛的說法）。</i><br>
+                            <i>📝 正式例句：我們特意送上鮮花與果籃，聊表寸心，望能為你帶來一點安慰。</i><br>
+                            <i>💬 白話替代：送上水果籃，只是一點點小心意，希望能讓你開心一點。</i></li>
+                        <li style="margin-top: 15px;"><b>無後顧之憂</b><br>
+                            <i>📖 白話解釋：沒有後方的顧慮，不用擔心背後的事情。</i><br>
+                            <i>📝 正式例句：你的職務已由部門同事暫時代理，請你安心休養，無後顧之憂。</i><br>
+                            <i>💬 白話替代：工作我們都幫你分擔好了，你什麼都不用管，專心把身體養好就好！</i></li>
+                    </ul>
+                </div></div>
+            `},
+            encouragement: { title: "結語 (給予鼓勵與祝願)", html: `
+                <div class="improve-item"><div class="improve-phrase">🌟 白話文超暖心安慰用語 (不咬文嚼字)</div><div class="improve-example">
+                    <div class="example-block">
+                        <b>💕 針對受傷/生病：</b><br>
+                        「知道你現在一定很不舒服，請你什麼都別管，好好把身體養好最重要。公司這邊有我們頂著，不用擔心！」<br>
+                        「不要給自己太大壓力，復原需要時間，慢慢來，我們都會等你回來。」
+                    </div>
+                    <div class="example-block">
+                        <b>💕 針對遭遇挫折/意外：</b><br>
+                        「發生這種事真的很無奈，但只要人平安沒事就好。接下來有什麼需要幫忙的隨時跟我說，千萬不要客氣。」<br>
+                        「這段時間你一定很辛苦，如果覺得累了、想找人說說話，隨時可以打給我。」
+                    </div>
+                    <div class="example-block">
+                        <b>💕 針對失去親人：</b><br>
+                        「知道你現在一定很傷心，這種痛很難用言語形容。想哭就好好哭一場吧，我們會一直在你身邊陪著你。」
+                    </div>
+                </div></div>
+
+                <div class="improve-item"><div class="improve-phrase">正式鼓勵用語：受傷或患病</div><div class="improve-example">
+                    <div class="example-block">
+                        <b>📝 寫作句型：</b><br>
+                        「<b>吉人自有天相</b>(好人自然會有上天的保護)，相信經過醫護人員的悉心照料，你定能早日出院。」<br>
+                        「常言道：『休息是為了走更遠的路』，千萬不要<b>操之過急</b>(做事太急躁)。只要堅強面對，積極配合治療，相信你很快就能恢復如初。」
+                    </div>
+                </div></div>
+
+                <div class="improve-item"><div class="improve-phrase">正式鼓勵用語：面對逆境/財物損失/失業</div><div class="improve-example">
+                    <div class="example-block">
+                        <b>📝 寫作句型：</b><br>
+                        「俗語說：『<b>天有不測風雲，人有旦夕禍福。</b>』財物損失事小，最重要是一家人平安無事。希望你和家人振作起來，凡事往好的方面想。」<br>
+                        「古語有云：『<b>塞翁失馬，焉知非福</b>』，一時的失意不足為懼。以你的才能，定能很快找到一份更適合自己的工作。」<br>
+                        「人生不如意事十常八九，只要堅強面對，困境總會過去的。我們是同事，理應<b>同舟共濟</b>。」
+                    </div>
+                </div></div>
+
+                <div class="improve-item"><div class="improve-phrase">正式鼓勵用語：面對喪親之痛</div><div class="improve-example">
+                    <div class="example-block">
+                        <b>📝 寫作句型：</b><br>
+                        「人生無常，<b>如草露風霜</b>。知道一切的慰問均無法緩減你失去至親之痛，但請你節哀順變，保重身體。」<br>
+                        「花開花落，世間萬物都有始有終，這屬於自然規律。活著的人就應該好好生活，這樣才能讓逝者安息。」
+                    </div>
+                </div></div>
+            `},
+            closing: { title: "祝頌語", html: `
+                <div class="improve-item"><div class="improve-phrase">祝頌語 (根據情境選擇)</div><div class="improve-example">
+                    <b>📝 針對受傷/患病：</b>祝 早日康復<br><br>
+                    <b>📝 針對遭遇災禍/損失：</b>祝 一切平安 / 早日重建家園<br><br>
+                    <b>📝 針對親友離世：</b>祝 大安 / 節哀順變<br><br>
+                    <b>📝 針對失業/不順心：</b>祝 一切順利 / 生活安好
+                </div></div>
+                <div class="improve-item"><div class="improve-phrase">⚠️ 格式排版要求</div><div class="improve-example"><b>📖 解釋：</b>頌語（如：祝）低兩格書寫，祝語（如：早日康復）下一行頂格書寫。</div></div>`
+            },
+            signoff: { title: "下款與發信日期", html: `
+                <div class="improve-item"><div class="improve-phrase">下款標準格式</div><div class="improve-example"><b>📝 包含要素：</b><br>1. 職稱 (若為公司對內可省略公司名稱)<br>2. 簽署 (親筆手寫簽名)<br>3. 名字 ＋ 啟 / 謹啟<br><br>
+                <b>💡 應用例句 (如本題)：</b><br>
+                經理<br>
+                <div style="font-family: cursive; color: #1e3a8a; margin: 8px 0; font-size: 1.1em;"><i>(手寫簽名)</i></div>
+                李明哲 啟<br></div></div>
+                <div class="improve-item"><div class="improve-phrase">⚠️ 發信日期格式</div><div class="improve-example"><b>📖 解釋：</b>慰問信發出時間越快越好。日期必須獨立成行，並在最左側（頂格）書寫。<br><b>📝 應用例句：</b>二零二五年七月十七日。</div></div>`
+            }
+        };
+
+        function openModal(section) {
+            const modal = document.getElementById('improve-modal');
+            const data = improveData[section];
+            document.getElementById('im-title').innerText = "自我增值：" + data.title;
+            const contentBox = document.getElementById('im-content');
+            contentBox.innerHTML = data.html;
+            
+            contentBox.querySelectorAll('.improve-item').forEach(item => {
+                item.onclick = function() { this.classList.toggle('open'); };
+            });
+            modal.style.display = 'flex';
+        }
+
+        function closeModalWindow() {
+            document.getElementById('improve-modal').style.display = 'none';
+        }
+
+        // --- Page 5: Arcade Game Logic (Tailored for Condolence Letters) ---
+        const questions = [
+            { 
+                q: "慰問信開首第一段通常交代什麼？", 
+                opts: [
+                    { text: "說明慰問背景與緣由", isCorrect: true, reason: "" },
+                    { text: "責備對方不小心", isCorrect: false, reason: "慰問信必須具備同理心，不可責備。" },
+                    { text: "交代公司賠償細節", isCorrect: false, reason: "賠償細節應放在信件的主體部分。" },
+                    { text: "表達期望再度合作", isCorrect: false, reason: "這是感謝信或邀請信的用語。" }
+                ], ans: 0 
+            },
+            { 
+                q: "對內發給同事的慰問信通常需要寫標題嗎？", 
+                opts: [
+                    { text: "通常不寫標題", isCorrect: true, reason: "" },
+                    { text: "必須寫「慰問信」", isCorrect: false, reason: "公司內部信件通常直接稱呼，無需標題。" },
+                    { text: "必須寫「關於受傷的慰問」", isCorrect: false, reason: "公司內部信件通常不需要標題。" },
+                    { text: "視乎發信人的心情", isCorrect: false, reason: "格式有既定規範，與心情無關。" }
+                ], ans: 0 
+            },
+            { 
+                q: "「驚悉」在慰問信中的意思是？", 
+                opts: [
+                    { text: "剛剛得知消息，帶有驚訝與關心", isCorrect: true, reason: "" },
+                    { text: "驚嚇過度", isCorrect: false, reason: "字面誤解。" },
+                    { text: "警告對方", isCorrect: false, reason: "這是負面的詞，慰問信不會用。" },
+                    { text: "非常熟悉", isCorrect: false, reason: "「悉」是得悉，不是熟悉。" }
+                ], ans: 0 
+            },
+            { 
+                q: "表達「解決眼前的緊急困難」可用哪個詞彙？", 
+                opts: [
+                    { text: "解燃眉之急", isCorrect: true, reason: "" },
+                    { text: "亡羊補牢", isCorrect: false, reason: "意思是出事後補救，不符合。" },
+                    { text: "畫蛇添足", isCorrect: false, reason: "意思是多此一舉。" },
+                    { text: "錦上添花", isCorrect: false, reason: "意思是好上加好，慰問信是雪中送炭。" }
+                ], ans: 0 
+            },
+            { 
+                q: "慰問信中，要表達「稍微獻上微薄的心意」可用什麼詞彙？", 
+                opts: [
+                    { text: "聊表寸心", isCorrect: true, reason: "" },
+                    { text: "鼎力支持", isCorrect: false, reason: "指大力支持，用於感謝別人。" },
+                    { text: "傾家蕩產", isCorrect: false, reason: "意思是耗盡家產，極度誇張不適用。" },
+                    { text: "價值連城", isCorrect: false, reason: "形容物品極貴重，與「微薄」相反。" }
+                ], ans: 0 
+            },
+            { 
+                q: "以下哪句適合用來鼓勵生病或受傷的同事？", 
+                opts: [
+                    { text: "吉人自有天相", isCorrect: true, reason: "" },
+                    { text: "塞翁失馬", isCorrect: false, reason: "通常用於遭遇挫折或財物損失。" },
+                    { text: "節哀順變", isCorrect: false, reason: "這是用於喪親之痛。" },
+                    { text: "節節敗退", isCorrect: false, reason: "這是貶義詞。" }
+                ], ans: 0 
+            },
+            { 
+                q: "若同事家中遭遇火災等財物損失，哪句鼓勵最合適？", 
+                opts: [
+                    { text: "天有不測風雲，只要人平安就好", isCorrect: true, reason: "" },
+                    { text: "恭喜你舊的不去新的不來", isCorrect: false, reason: "語氣輕浮，缺乏同理心。" },
+                    { text: "節哀順變", isCorrect: false, reason: "只用於喪親。" },
+                    { text: "操之過急", isCorrect: false, reason: "意思是太過急躁，不適合。" }
+                ], ans: 0 
+            },
+            { 
+                q: "對喪親的同事表達慰問，最適合的祝頌語是？", 
+                opts: [
+                    { text: "節哀順變", isCorrect: true, reason: "" },
+                    { text: "早日康復", isCorrect: false, reason: "用於生病或受傷。" },
+                    { text: "生意興隆", isCorrect: false, reason: "完全錯誤的場合。" },
+                    { text: "鵬程萬里", isCorrect: false, reason: "用於祝賀別人前程似錦。" }
+                ], ans: 0 
+            },
+            { 
+                q: "「同舟共濟」的意思是？", 
+                opts: [
+                    { text: "在困難中團結互助", isCorrect: true, reason: "" },
+                    { text: "一起去划船", isCorrect: false, reason: "字面誤解。" },
+                    { text: "互相推卸責任", isCorrect: false, reason: "意思完全相反。" },
+                    { text: "幸災樂禍", isCorrect: false, reason: "意思完全相反。" }
+                ], ans: 0 
+            },
+            { 
+                q: "在慰問信中解釋「未能全員探病」的原因，主要目的是？", 
+                opts: [
+                    { text: "避免產生公司不關心他的誤會", isCorrect: true, reason: "" },
+                    { text: "藉機抱怨工作太忙", isCorrect: false, reason: "慰問信不應帶有抱怨情緒。" },
+                    { text: "讓對方覺得自己不重要", isCorrect: false, reason: "完全違反慰問信的初衷。" },
+                    { text: "為了節省買果籃的錢", isCorrect: false, reason: "荒謬的解釋。" }
+                ], ans: 0 
+            },
+            { 
+                q: "「無後顧之憂」的意思是？", 
+                opts: [
+                    { text: "沒有背後的顧慮，能安心休養", isCorrect: true, reason: "" },
+                    { text: "沒有退路了", isCorrect: false, reason: "意思相反，帶有負面情緒。" },
+                    { text: "不用擔心被解僱", isCorrect: false, reason: "過於直接且不夠得體。" },
+                    { text: "沒有後悔的機會", isCorrect: false, reason: "意思錯誤。" }
+                ], ans: 0 
+            },
+            { 
+                q: "下款的「啟告語」通常會用哪一個？", 
+                opts: [
+                    { text: "謹啟 / 啟", isCorrect: true, reason: "" },
+                    { text: "敬上", isCorrect: false, reason: "通常用於給長輩的私人信件。" },
+                    { text: "叩上", isCorrect: false, reason: "過於古老且卑微，不用於一般公函。" },
+                    { text: "絕筆", isCorrect: false, reason: "這是死前寫的信才用的詞！" }
+                ], ans: 0 
+            },
+            { 
+                q: "慰問信的語氣應該如何？", 
+                opts: [
+                    { text: "親切誠摯，具同理心", isCorrect: true, reason: "" },
+                    { text: "嚴厲苛刻", isCorrect: false, reason: "完全不合適。" },
+                    { text: "幽默搞笑", isCorrect: false, reason: "不尊重對方的遭遇。" },
+                    { text: "公事公辦、冷冰冰", isCorrect: false, reason: "失去慰問的意義。" }
+                ], ans: 0 
+            },
+            { 
+                q: "「玉體違和」是什麼意思？", 
+                opts: [
+                    { text: "身體不舒服、生病了", isCorrect: true, reason: "" },
+                    { text: "違背了和平", isCorrect: false, reason: "字面誤解。" },
+                    { text: "和別人發生衝突", isCorrect: false, reason: "字面誤解。" },
+                    { text: "身體非常健康", isCorrect: false, reason: "意思完全相反。" }
+                ], ans: 0 
+            },
+            { 
+                q: "慰問信的下款必須包含哪些元素？", 
+                opts: [
+                    { text: "職銜+簽署+署名+啟告語", isCorrect: true, reason: "" },
+                    { text: "只有公司名稱", isCorrect: false, reason: "必須要有發信人的名字以示真誠。" },
+                    { text: "只有署名", isCorrect: false, reason: "不夠正式，缺少職銜與簽署。" },
+                    { text: "職銜+日期", isCorrect: false, reason: "缺少簽署與署名，且日期應獨立成行。" }
+                ], ans: 0 
+            }
+        ];
+
+        const lanePositions = [12.5, 37.5, 62.5, 87.5]; 
+        let currentLane = 1; 
+        let isGrabbing = false;
+        let currentQIndex = 0;
+        let currentOptionsData = [];
+
+        function initArcadeQuestion() {
+            if(currentQIndex >= questions.length) {
+                document.getElementById('p5-star').style.display = 'block';
+                showResultModal();
+                return;
+            }
+            
+            document.getElementById('qCount').innerText = currentQIndex + 1;
+            const qData = questions[currentQIndex];
+            document.getElementById('questionDisplay').innerText = qData.q;
+            
+            const belt = document.getElementById('belt');
+            belt.innerHTML = '';
+            currentOptionsData = [];
+            
+            let opts = [...qData.opts].sort(() => Math.random() - 0.5);
+            
+            const emojis = ['🧸','🐰','🐼','🦊','🐯','🐸','🐷','🐱'];
+            
+            opts.forEach((opt, index) => {
+                let toy = document.createElement('div');
+                toy.className = 'toy';
+                toy.style.left = lanePositions[index] + '%';
+                
+                let emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                toy.innerHTML = `<div class="toy-emoji">${emoji}</div><div class="toy-box">${opt.text}</div>`;
+                belt.appendChild(toy);
+                
+                currentOptionsData.push({ el: toy, pos: lanePositions[index], isCorrect: opt.isCorrect, reason: opt.reason, emoji: emoji });
+            });
+            
+            currentLane = 1;
+            updateClawVisual();
+        }
+
+        function moveArcadeClaw(dir) {
+            if(isGrabbing) return;
+            if(dir === 'left' && currentLane > 0) currentLane--;
+            if(dir === 'right' && currentLane < 3) currentLane++;
+            updateClawVisual();
+        }
+
+        function updateClawVisual() {
+            document.getElementById('clawGantry').style.left = lanePositions[currentLane] + '%';
+        }
+
+        function showArcadeFeedback(isCorrect, extraMsg = "") {
+            const fb = document.getElementById('gameFeedback');
+            fb.innerHTML = extraMsg;
+            fb.style.color = isCorrect ? '#059669' : '#e11d48';
+            fb.style.borderColor = isCorrect ? '#059669' : '#e11d48';
+            fb.style.display = 'block';
+            setTimeout(() => fb.style.display = 'none', 3000); 
+        }
+
+        function grabArcadeToy() {
+            if(isGrabbing) return;
+            isGrabbing = true;
+            playGrabSound();
+            
+            const head = document.getElementById('clawHead');
+            const string = document.getElementById('clawString');
+            const targetPos = lanePositions[currentLane];
+            
+            string.style.height = '215px';
+            head.style.top = '235px';
+            
+            setTimeout(() => {
+                let grabbedToy = null;
+                let grabbedData = null;
+                
+                currentOptionsData.forEach(item => {
+                    if(item.pos === targetPos) {
+                        grabbedToy = item.el;
+                        grabbedData = item;
+                    }
+                });
+                
+                if(grabbedToy) {
+                    grabbedToy.style.bottom = '225px';
+                    grabbedToy.style.left = '50%';
+                    head.appendChild(grabbedToy);
+                }
+                
+                string.style.height = '30px';
+                head.style.top = '30px';
+                
+                setTimeout(() => {
+                    if(grabbedToy) {
+                        if(grabbedData.isCorrect) {
+                            addScore(2);
+                            showArcadeFeedback(true, "✅ 答對了！+2分");
+                            playCorrectSound();
+                            
+                            // 加到收集箱
+                            let cToy = document.createElement('span');
+                            cToy.className = 'collected-toy';
+                            cToy.innerText = grabbedData.emoji;
+                            document.getElementById('collectionBox').appendChild(cToy);
+                            
+                            setTimeout(() => {
+                                head.innerHTML = '';
+                                currentQIndex++;
+                                isGrabbing = false;
+                                initArcadeQuestion();
+                            }, 1200);
+
+                        } else {
+                            addScore(-1);
+                            showArcadeFeedback(false, `❌ 答錯了！-1分<br><span style='font-size:1.1rem; color:#fef2f2; margin-top:5px; display:inline-block;'>💡 原因：${grabbedData.reason}</span>`);
+                            playWrongSound();
+                            
+                            setTimeout(() => {
+                                head.innerHTML = '';
+                                currentQIndex++;
+                                isGrabbing = false;
+                                initArcadeQuestion();
+                            }, 2500); 
+                        }
+                        
+                    } else {
+                        isGrabbing = false;
+                    }
+                }, 600);
+            }, 600);
+        }
+
+        // --- End Game Results ---
+        function showResultModal() {
+            document.getElementById('finalScoreText').innerText = globalScore;
+            const passStatus = document.getElementById('passStatus');
+            if (globalScore >= 36) {
+                passStatus.innerText = "✨ 太厲害了！你已達到合格標準！";
+                passStatus.style.color = "#059669";
+                playCorrectSound(); // 過關音效
+                fireConfetti(); // 灑落彩帶
+            } else {
+                passStatus.innerText = "💪 差一點點！多溫習幾次一定能拿滿分！";
+                passStatus.style.color = "#dc2626";
+            }
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        function copyScore() {
+            const textToCopy = `禮儀文書寫作特訓班 - 慰問信寫作特訓班\n學生：${studentName}\n我的得分：${globalScore} / 46 分`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("成績已複製到剪貼簿！快去分享給老師或同學吧！");
+            }).catch(err => {
+                alert("複製失敗，請手動截圖分享！");
+            });
+        }
+
+        // Initialize Game 
+        initArcadeQuestion();
+
+    </script>
+</body>
+</html>
